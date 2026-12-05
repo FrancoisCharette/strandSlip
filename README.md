@@ -138,6 +138,8 @@ filed under Python. To redraw it after changing the design:
 python tools/makeIcons.py
 ```
 
+A test fails if the drawing was changed and the icon not redrawn.
+
 ## Structure
 
 | Layer | Folder | Purpose |
