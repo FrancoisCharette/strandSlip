@@ -140,6 +140,37 @@ python tools/makeIcons.py
 
 A test fails if the drawing was changed and the icon not redrawn.
 
+## Screenshots
+
+`tools/captureScreenshots.py` photographs the app as it draws itself, for its section of
+[charette-ai-group.github.io/web/academicApps.html](https://charette-ai-group.github.io/web/academicApps.html):
+one shot for each page of the Strand tab, and one for each program on the program tabs, taken
+after that program has run.
+
+```powershell
+python tools/captureScreenshots.py                 # every page and program, dark theme, ~1 min
+python tools/captureScreenshots.py --list          # the shots, and the file each becomes
+python tools/captureScreenshots.py --theme light
+```
+
+The website shows eight of them. Six come straight from the full run - `strandNumericalEntries`,
+`strandSchematics`, `noSlipFriction`, `constantRadiusOfCurvatureHardrhob`,
+`sinusoidalDeflectionZetasin`, `bendingStiffness1990ReportSinus` - and two show more than a
+run's first view:
+
+```powershell
+python tools/captureScreenshots.py constantRadiusOfCurvatureZetarhob --detail "Screen Output"
+python tools/captureScreenshots.py bendingStiffness1990ReportSinus --plot "Slip Map" --detail Summary
+```
+
+Files land in `dist/screenshots/<theme>/`, 1440 x 900, named after the tab, the page or program,
+and any plot and detail asked for. The window is built against a throwaway settings file, so
+your own settings are never read or changed and every run uses the manual's examples. It draws
+with the real Windows style but never appears on screen; each program's run finishes before its
+picture is taken; and a run that fails is listed rather than photographed, without the dialog
+that would otherwise stop everything. The tabs, pages and programs come from the window itself,
+so a new one is photographed with no change to the tool. Its docstring has the details.
+
 ## Structure
 
 | Layer | Folder | Purpose |
